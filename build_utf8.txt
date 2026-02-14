@@ -1,0 +1,9 @@
+﻿
+> mind-map-front@0.0.0 build
+> tsc -b && vite build
+
+src/pages/login/LoginPage.tsx(4,10): error TS1484: 'LoginPayload' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/pages/registration/RegistrationPage.tsx(4,10): error TS1484: 'RegisterPayload' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/shared/context/AuthContext.tsx(3,10): error TS1484: 'AuthResponse' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/shared/context/AuthContext.tsx(3,24): error TS1484: 'LoginPayload' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/shared/context/AuthContext.tsx(3,38): error TS1484: 'RegisterPayload' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.

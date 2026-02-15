@@ -20,7 +20,6 @@ const LoginPage: React.FC = () => {
 
     const onSubmit = async (data: LoginPayload) => {
         console.log('onSubmit called with data:', data);
-        // Capture current values before submission
         const currentValues = getValues();
         try {
             await login(data);
@@ -31,7 +30,6 @@ const LoginPage: React.FC = () => {
             }, 100);
         } catch (err: any) {
             console.log('Login failed, showing error');
-            // Explicitly reset form with the same values to prevent clearing
             reset(currentValues, { keepErrors: true, keepDirty: true, keepIsSubmitted: true });
             const errorMessage = err.message || 'Invalid email or password. Please try again.';
             showNotification('error', errorMessage);
@@ -50,11 +48,6 @@ const LoginPage: React.FC = () => {
                 <p className={styles.subtitle}>Please enter your details to sign in.</p>
 
                 <form
-                    onSubmit={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        handleSubmit(onSubmit)(e);
-                    }}
                     className={styles.form}
                     noValidate
                     method="post"
@@ -97,7 +90,11 @@ const LoginPage: React.FC = () => {
                     </div>
 
                     <motion.button
-                        type="submit"
+                        onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            handleSubmit(onSubmit)(e);
+                        }}
                         className={styles.button}
                         whileHover={{ scale: isLoading ? 1 : 1.05 }}
                         whileTap={{ scale: isLoading ? 1 : 0.95 }}
